@@ -154,7 +154,8 @@
     {q:"\u201Cഎല്ലാ മനുഷ്യരും തുല്യരാണ്\u201D എന്ന് പ്രഖ്യാപിച്ച വിടവാങ്ങൽ പ്രഭാഷണം നടത്തിയത് ആര്?", o:["പ്രവാചകൻ മുഹമ്മദ് \uFDFA","ഉമർ(\u0D31)","അബൂബക്കർ(\u0D31)","അലി(\u0D31)"], a:0}
   ];
 
-  // Quiz closes at this instant (IST). Change this one line to move the cut-off.
+  // Entry opens and closes at these instants (IST). Change these two lines to move them.
+  var START  = Date.parse("2026-12-10T16:00:00+05:30");
   var CUTOFF = Date.parse("2026-12-10T18:00:00+05:30");
   var PER_Q = 15;                 // seconds per question
   var STORE_URL = "https://ntfy.sh/imdadquiz-b8613638"; // set at build time, empty disables
@@ -169,6 +170,24 @@
 
   /* ---------- closed ---------- */
   function isClosed(){ return Date.now() >= CUTOFF; }
+  function isEarly(){ return Date.now() < START; }
+
+  function renderHolding(){
+    stopTimer();
+    app.innerHTML = "";
+    var c = el('\
+<section class="card" aria-labelledby="h">\
+  <p class="eyebrow">Imdad &middot; Human Rights Day</p>\
+  <h1 id="h">മനുഷ്യാവകാശ ദിന ക്വിസ് 2026</h1>\
+  <p class="closed">ക്വിസ് ആരംഭിക്കുന്നത് 4:00 PM</p>\
+  <p class="closed-sub">ഡിസംബർ 10, 2026 &middot; വൈകുന്നേരം 4:00 PM-ന് ക്വിസ് ആരംഭിക്കും. അപ്പോൾ ഈ ലിങ്ക് വീണ്ടും തുറക്കുക.</p>\
+  <footer>\
+    <p class="brand">IMDAD</p>\
+    <p class="foot">Inspiring Movement for Development, Achievement and Da\'wah<br>(Under SIASA)</p>\
+  </footer>\
+</section>');
+    app.appendChild(c);
+  }
 
   function renderClosed(){
     stopTimer();
@@ -190,6 +209,7 @@
   /* ---------- start ---------- */
   function renderStart(){
     if(isClosed()){ renderClosed(); return; }
+    if(isEarly()){ renderHolding(); return; }
     state = {name:"", uid:"", i:0, answers:[], locked:false};
     app.innerHTML = "";
     var c = el('\
@@ -221,6 +241,7 @@
     f.addEventListener("submit", function(ev){
       ev.preventDefault();
       if(isClosed()){ renderClosed(); return; }
+      if(isEarly()){ renderHolding(); return; }
       var nm=c.querySelector("#nm").value.trim(), uid=c.querySelector("#uid").value.trim();
       if(nm.length<2){ e.textContent="ദയവായി നിങ്ങളുടെ പേര് നൽകുക."; c.querySelector("#nm").focus(); return; }
       if(!/^\d{4,10}$/.test(uid)){ e.textContent="ദയവായി ശരിയായ UID നൽകുക (ഉദാ: 420117)."; c.querySelector("#uid").focus(); return; }
@@ -336,7 +357,8 @@
     }catch(e){}
   }
 
-  window.__quiz = {cutoff: CUTOFF, isClosed: isClosed, renderClosed: renderClosed};
+  window.__quiz = {start: START, cutoff: CUTOFF, isClosed: isClosed, isEarly: isEarly,
+    renderStart: renderStart, renderHolding: renderHolding, renderClosed: renderClosed};
 
   renderStart();
 })();
