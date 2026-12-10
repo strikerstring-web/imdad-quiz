@@ -56,6 +56,7 @@
     font-size:11px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--accent);font-weight:700;margin:0 0 14px;
   }
+  .eyebrow.ml{font-family:"Noto Sans Malayalam",sans-serif;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600}
   h1{
     font-family:"Noto Sans Malayalam",system-ui,sans-serif;
     font-size:26px;line-height:1.35;font-weight:700;margin:0 0 12px;letter-spacing:-.01em;
@@ -117,7 +118,7 @@
   .breakdown{display:flex;gap:10px;margin:22px 0 0}
   .stat{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FBFCFB}
   .stat b{display:block;font-family:"Manrope",sans-serif;font-size:22px;font-weight:800;line-height:1.2}
-  .stat span{font-size:12px;color:var(--ink-3);font-family:"Noto Sans Malayalam",sans-serif}
+  .stat span{font-size:12px;line-height:1.35;color:var(--ink-3);font-family:"Noto Sans Malayalam",sans-serif}
   footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
   .brand{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
   .foot{font-size:11.5px;line-height:1.6;color:var(--ink-3);margin:0}
@@ -284,12 +285,12 @@
     app.innerHTML="";
     var c = el('\
 <section class="card" aria-labelledby="r">\
-  <p class="eyebrow">ഫലം</p>\
+  <p class="eyebrow ml">ഫലം</p>\
   <h1 id="r" style="font-size:22px;margin-bottom:2px">മനുഷ്യാവകാശ ദിന ക്വിസ് 2026</h1>\
   <p class="who"><b>'+esc(state.name)+'</b> &middot; UID '+esc(state.uid)+'</p>\
   <div class="score">'+right+'<span>/'+total+'</span></div>\
   <div class="breakdown">\
-    <div class="stat"><b>'+right+'</b><span>ശരിയായ ഉത്തരങ്ങൾ</span></div>\
+    <div class="stat"><b>'+right+'</b><span>ശരി</span></div>\
     <div class="stat"><b>'+(total-right)+'</b><span>തെറ്റ് / വിട്ടത്</span></div>\
   </div>\
   <p class="thanks">നന്ദി! <small>പങ്കെടുത്തതിന് ഇംദാദ് ഓർഗനൈസേഷന്റെ നന്ദി.</small></p>\
