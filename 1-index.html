@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E56">
+<title>മനുഷ്യാവകാശ ദിന ക്വിസ് 2026 | Imdad</title>
+<meta name="description" content="മനുഷ്യാവകാശ ദിനം പ്രമാണിച്ച് ഇംദാദ് ഓർഗനൈസേഷൻ നടത്തുന്ന ക്വിസ്">
+<meta property="og:title" content="മനുഷ്യാവകാശ ദിന ക്വിസ് 2026">
+<meta property="og:description" content="മനുഷ്യാവകാശ ദിനം പ്രമാണിച്ച് ഇംദാദ് ഓർഗനൈസേഷൻ നടത്തുന്ന ക്വിസ്">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181C;
+    --ink-2:#4A565E;
+    --ink-3:#7B878E;
+    --line:#E2E6E3;
+    --paper:#F4F6F3;
+    --card:#FFFFFF;
+    --accent:#0F6E56;
+    --accent-soft:#E6F1ED;
+    --accent-line:#BBD9CE;
+    --warn:#B4402F;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Manrope","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    padding:18px 14px calc(22px + env(safe-area-inset-bottom));
+  }
+  .ml{font-family:"Noto Sans Malayalam","Manrope",system-ui,sans-serif}
+  #app{width:100%;max-width:520px;display:flex;flex-direction:column}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px 24px;
+    box-shadow:0 1px 2px rgba(16,24,28,.04),0 12px 32px -18px rgba(16,24,28,.18);
+    display:flex;flex-direction:column;
+    animation:rise .28s ease-out both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .eyebrow{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Noto Sans Malayalam",system-ui,sans-serif;
+    font-size:26px;line-height:1.35;font-weight:700;margin:0 0 12px;letter-spacing:-.01em;
+  }
+  .lede{color:var(--ink-2);font-size:15.5px;line-height:1.65;margin:0 0 24px}
+  .rule{height:1px;background:var(--line);margin:0 0 22px;border:0}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 8px}
+  .field{margin-bottom:16px}
+  input[type=text]{
+    width:100%;padding:14px 15px;font-size:17px;font-family:inherit;color:var(--ink);
+    background:#FBFCFB;border:1px solid var(--line);border-radius:14px;outline:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input[type=text]::placeholder{color:#A6B0B5}
+  input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:16px 20px;border-radius:14px;border:1px solid transparent;
+    font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;
+    background:var(--accent);color:#fff;transition:transform .08s,background .15s,opacity .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .hint{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;text-align:center}
+  .err{color:var(--warn);font-size:13px;margin:10px 0 0;min-height:1em}
+  /* quiz */
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .count{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+  .count b{color:var(--ink)}
+  .clock{font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .clock.low{color:var(--warn)}
+  .bar{height:5px;border-radius:99px;background:#EBEEEC;overflow:hidden;margin-bottom:22px}
+  .bar i{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px;transform-origin:left center}
+  .bar i.low{background:var(--warn)}
+  .q{font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:21px;line-height:1.5;font-weight:600;margin:0 0 22px;min-height:64px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    text-align:left;padding:15px 16px;border-radius:14px;border:1px solid var(--line);
+    background:#FBFCFB;color:var(--ink);font-family:"Noto Sans Malayalam",system-ui,sans-serif;
+    font-size:16.5px;line-height:1.45;font-weight:500;cursor:pointer;
+    display:flex;align-items:flex-start;gap:12px;transition:border-color .12s,background .12s,transform .08s;
+  }
+  .opt .k{
+    flex:0 0 24px;height:24px;border-radius:8px;background:#EDF0EE;color:var(--ink-2);
+    font-family:"Manrope",sans-serif;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.picked .k{background:var(--accent);color:#fff}
+  .opts.locked .opt{cursor:default}
+  /* result */
+  .score{font-family:"Manrope",sans-serif;font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em;margin:6px 0 6px}
+  .score span{font-size:24px;color:var(--ink-3);font-weight:700}
+  .who{font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:17px;color:var(--ink-2);margin:0 0 4px}
+  .who b{color:var(--ink)}
+  .thanks{font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:19px;font-weight:600;margin:20px 0 0}
+  .thanks small{display:block;font-weight:400;font-size:14.5px;color:var(--ink-2);margin-top:6px}
+  .breakdown{display:flex;gap:10px;margin:22px 0 0}
+  .stat{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FBFCFB}
+  .stat b{display:block;font-family:"Manrope",sans-serif;font-size:22px;font-weight:800;line-height:1.2}
+  .stat span{font-size:12px;color:var(--ink-3);font-family:"Noto Sans Malayalam",sans-serif}
+  footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .brand{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+  .foot{font-size:11.5px;line-height:1.6;color:var(--ink-3);margin:0}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (min-width:520px){
+    body{padding:34px 20px}
+    .card{padding:34px 30px 30px;border-radius:26px}
+    h1{font-size:30px}
+    .q{font-size:22.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+  "use strict";
+
+  var QUIZ = [
+    {q:"മനുഷ്യാവകാശ ദിനം ഏത് ദിവസം ആചരിക്കുന്നു?", o:["ഡിസംബർ 10","ഡിസംബർ 1","ജനുവരി 10","നവംബർ 10"], a:0},
+    {q:"UDHR അംഗീകരിച്ചത് ഏത് വർഷം?", o:["1948","1945","1950","1966"], a:0},
+    {q:"UDHR-ൽ ആകെ എത്ര ആർട്ടിക്കിളുകൾ?", o:["30","20","25","40"], a:0},
+    {q:"UDHR തയ്യാറാക്കിയ കമ്മീഷന്റെ അധ്യക്ഷ ആരായിരുന്നു?", o:["എലീനർ റൂസ്വെൽറ്റ്","മാർഗരറ്റ് താച്ചർ","ഇന്ദിരാഗാന്ധി","റൂത്ത് ബേഡർ ഗിൻസ്ബർഗ്"], a:0},
+    {q:"ഇന്ത്യൻ ഭരണഘടനയിൽ മൗലികാവകാശങ്ങൾ ഏത് ഭാഗത്താണ്?", o:["ഭാഗം 3","ഭാഗം 2","ഭാഗം 4","ഭാഗം 5"], a:0},
+    {q:"മൗലികാവകാശങ്ങൾ ഉറപ്പുനൽകുന്ന ആർട്ടിക്കിളുകൾ?", o:["ആർട്ടിക്കിൾ 12 മുതൽ 35 വരെ","1 മുതൽ 11 വരെ","36 മുതൽ 51 വരെ","14 മുതൽ 30 വരെ"], a:0},
+    {q:"ഇന്ത്യയിൽ മനുഷ്യാവകാശ സംരക്ഷണ നിയമം വന്നത് ഏത് വർഷം?", o:["1993","1985","2000","1976"], a:0},
+    {q:"ദേശീയ മനുഷ്യാവകാശ കമ്മീഷന്റെ (NHRC) ആസ്ഥാനം?", o:["ന്യൂഡൽഹി","മുംബൈ","ജനീവ","കൊൽക്കത്ത"], a:0},
+    {q:"മനുഷ്യക്കടത്തും നിർബന്ധിത തൊഴിലും നിരോധിക്കുന്ന ഇന്ത്യൻ ഭരണഘടനാ ആർട്ടിക്കിൾ?", o:["ആർട്ടിക്കിൾ 23","ആർട്ടിക്കിൾ 21","ആർട്ടിക്കിൾ 19","ആർട്ടിക്കിൾ 14"], a:0},
+    {q:"\u201Cഎല്ലാ മനുഷ്യരും തുല്യരാണ്\u201D എന്ന് പ്രഖ്യാപിച്ച വിടവാങ്ങൽ പ്രഭാഷണം നടത്തിയത് ആര്?", o:["പ്രവാചകൻ മുഹമ്മദ് \uFDFA","ഉമർ(\u0D31)","അബൂബക്കർ(\u0D31)","അലി(\u0D31)"], a:0}
+  ];
+
+  var PER_Q = 15;                 // seconds per question
+  var STORE_URL = "https://ntfy.sh/imdadquiz-b8613638"; // set at build time, empty disables
+  var KEY = ["A","B","C","D"];
+
+  var app = document.getElementById("app");
+  var state = {name:"", uid:"", i:0, answers:[], locked:false};
+
+  function el(html){ var d=document.createElement("div"); d.innerHTML=html.trim(); return d.firstElementChild; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+  /* ---------- start ---------- */
+  function renderStart(){
+    state = {name:"", uid:"", i:0, answers:[], locked:false};
+    app.innerHTML = "";
+    var c = el('\
+<section class="card" aria-labelledby="t">\
+  <p class="eyebrow">Imdad &middot; Human Rights Day</p>\
+  <h1 id="t">മനുഷ്യാവകാശ ദിന ക്വിസ് 2026</h1>\
+  <p class="lede">മനുഷ്യാവകാശ ദിനം പ്രമാണിച്ച് ഇംദാദ് ഓർഗനൈസേഷൻ നടത്തുന്ന ക്വിസ്</p>\
+  <hr class="rule">\
+  <form id="f" novalidate>\
+    <div class="field">\
+      <label for="nm">First name</label>\
+      <input id="nm" name="name" type="text" inputmode="text" autocomplete="given-name" placeholder="Your first name" required>\
+    </div>\
+    <div class="field">\
+      <label for="uid">UID</label>\
+      <input id="uid" name="uid" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 420117" required>\
+    </div>\
+    <p class="err" id="e" role="alert"></p>\
+    <button class="btn" id="go" type="submit">Start &middot; തുടങ്ങുക</button>\
+  </form>\
+  <p class="hint">10 ചോദ്യങ്ങൾ &middot; ഓരോന്നിനും 15 സെക്കൻഡ്</p>\
+  <footer>\
+    <p class="brand">IMDAD</p>\
+    <p class="foot">Inspiring Movement for Development, Achievement and Da\'wah<br>(Under SIASA)</p>\
+  </footer>\
+</section>');
+    app.appendChild(c);
+    var f=c.querySelector("#f"), e=c.querySelector("#e");
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var nm=c.querySelector("#nm").value.trim(), uid=c.querySelector("#uid").value.trim();
+      if(nm.length<2){ e.textContent="ദയവായി നിങ്ങളുടെ പേര് നൽകുക."; c.querySelector("#nm").focus(); return; }
+      if(!/^\d{4,10}$/.test(uid)){ e.textContent="ദയവായി ശരിയായ UID നൽകുക (ഉദാ: 420117)."; c.querySelector("#uid").focus(); return; }
+      e.textContent="";
+      state.name=nm; state.uid=uid; state.i=0; state.answers=[];
+      renderQuestion();
+    });
+  }
+
+  /* ---------- question ---------- */
+  var timer=null, raf=null, deadline=0;
+
+  function stopTimer(){ if(timer){clearInterval(timer);timer=null;} if(raf){cancelAnimationFrame(raf);raf=null;} }
+
+  function renderQuestion(){
+    stopTimer();
+    var i = state.i, item = QUIZ[i];
+    var order = shuffle([0,1,2,3]);
+    state.order = order;
+    app.innerHTML="";
+    var c = el('\
+<section class="card" aria-labelledby="q">\
+  <div class="topbar">\
+    <span class="count"><b>'+(i+1)+'</b> / '+QUIZ.length+'</span>\
+    <span class="clock" id="clk">'+PER_Q+'s</span>\
+  </div>\
+  <div class="bar"><i id="fill"></i></div>\
+  <h2 class="q" id="q">'+esc(item.q)+'</h2>\
+  <div class="opts" id="opts">'+ order.map(function(oi,k){
+      return '<button type="button" class="opt" data-oi="'+oi+'"><span class="k">'+KEY[k]+'</span><span>'+esc(item.o[oi])+'</span></button>';
+    }).join("") +'</div>\
+</section>');
+    app.appendChild(c);
+
+    var fill=c.querySelector("#fill"), clk=c.querySelector("#clk"), opts=c.querySelector("#opts");
+    opts.addEventListener("click", function(ev){
+      var b=ev.target.closest(".opt"); if(!b||state.locked) return;
+      pick(parseInt(b.getAttribute("data-oi"),10), b);
+    });
+
+    deadline = performance.now() + PER_Q*1000;
+    function tick(){
+      var left = Math.max(0, deadline - performance.now());
+      var frac = left/(PER_Q*1000);
+      fill.style.transform = "scaleX("+frac.toFixed(4)+")";
+      var s = Math.ceil(left/1000);
+      clk.textContent = s+"s";
+      if(frac<0.34){ fill.classList.add("low"); clk.classList.add("low"); }
+      if(left<=0){ stopTimer(); pick(null,null); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function pick(oi, btn){
+    if(state.locked) return;
+    state.locked = true;
+    stopTimer();
+    state.answers[state.i] = (oi===null? null : oi);
+    var opts=document.querySelector("#opts");
+    if(opts){ opts.classList.add("locked"); if(btn) btn.classList.add("picked"); }
+    setTimeout(function(){
+      state.locked=false;
+      state.i++;
+      if(state.i < QUIZ.length) renderQuestion(); else renderResult();
+    }, btn? 320 : 120);
+  }
+
+  /* ---------- result ---------- */
+  function renderResult(){
+    stopTimer();
+    var right=0, answered=0;
+    state.answers.forEach(function(a,i){
+      if(a===null||a===undefined) return;
+      answered++;
+      if(a===QUIZ[i].a) right++;
+    });
+    var total=QUIZ.length;
+    var payload = {
+      name: state.name, uid: state.uid,
+      score: right, total: total,
+      answered: answered, skipped: total-answered,
+      at: new Date().toISOString(),
+      ref: (window.location.hostname||"local")
+    };
+    send(payload);
+
+    app.innerHTML="";
+    var c = el('\
+<section class="card" aria-labelledby="r">\
+  <p class="eyebrow">ഫലം</p>\
+  <h1 id="r" style="font-size:22px;margin-bottom:2px">മനുഷ്യാവകാശ ദിന ക്വിസ് 2026</h1>\
+  <p class="who"><b>'+esc(state.name)+'</b> &middot; UID '+esc(state.uid)+'</p>\
+  <div class="score">'+right+'<span>/'+total+'</span></div>\
+  <div class="breakdown">\
+    <div class="stat"><b>'+right+'</b><span>ശരിയായ ഉത്തരങ്ങൾ</span></div>\
+    <div class="stat"><b>'+(total-right)+'</b><span>തെറ്റ് / വിട്ടത്</span></div>\
+  </div>\
+  <p class="thanks">നന്ദി! <small>പങ്കെടുത്തതിന് ഇംദാദ് ഓർഗനൈസേഷന്റെ നന്ദി.</small></p>\
+  <p class="hint" id="save">ഈ സ്കോർ സ്ക്രീൻഷോട്ട് എടുത്ത് സൂക്ഷിക്കുക.</p>\
+  <footer>\
+    <p class="brand">IMDAD</p>\
+    <p class="foot">Inspiring Movement for Development, Achievement and Da\'wah<br>(Under SIASA)</p>\
+  </footer>\
+</section>');
+    app.appendChild(c);
+  }
+
+  function send(p){
+    if(!STORE_URL || STORE_URL.indexOf("__")===0) return;
+    try{
+      fetch(STORE_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify(p), keepalive:true});
+    }catch(e){}
+  }
+
+  renderStart();
+})();
+</script>
+</body>
+</html>
