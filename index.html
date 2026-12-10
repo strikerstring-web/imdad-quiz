@@ -82,6 +82,8 @@
   .btn[disabled]{opacity:.55;cursor:default}
   .hint{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;text-align:center}
   .err{color:var(--warn);font-size:13px;margin:10px 0 0;min-height:1em}
+  .closed{font-family:"Noto Sans Malayalam",sans-serif;font-size:26px;line-height:1.4;font-weight:700;color:var(--accent);margin:6px 0 10px}
+  .closed-sub{font-family:"Noto Sans Malayalam",sans-serif;font-size:15.5px;line-height:1.65;color:var(--ink-2);margin:0}
   /* quiz */
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
   .count{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
@@ -152,6 +154,8 @@
     {q:"\u201Cഎല്ലാ മനുഷ്യരും തുല്യരാണ്\u201D എന്ന് പ്രഖ്യാപിച്ച വിടവാങ്ങൽ പ്രഭാഷണം നടത്തിയത് ആര്?", o:["പ്രവാചകൻ മുഹമ്മദ് \uFDFA","ഉമർ(\u0D31)","അബൂബക്കർ(\u0D31)","അലി(\u0D31)"], a:0}
   ];
 
+  // Quiz closes at this instant (IST). Change this one line to move the cut-off.
+  var CUTOFF = Date.parse("2026-12-10T11:15:00+05:30");
   var PER_Q = 15;                 // seconds per question
   var STORE_URL = "https://ntfy.sh/imdadquiz-b8613638"; // set at build time, empty disables
   var KEY = ["A","B","C","D"];
@@ -163,8 +167,29 @@
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
 
+  /* ---------- closed ---------- */
+  function isClosed(){ return Date.now() >= CUTOFF; }
+
+  function renderClosed(){
+    stopTimer();
+    app.innerHTML = "";
+    var c = el('\
+<section class="card" aria-labelledby="c">\
+  <p class="eyebrow">Imdad &middot; Human Rights Day</p>\
+  <h1 id="c">മനുഷ്യാവകാശ ദിന ക്വിസ് 2026</h1>\
+  <p class="closed">ക്വിസ് അവസാനിച്ചു</p>\
+  <p class="closed-sub">ഈ ക്വിസ് ഇപ്പോൾ അവസാനിച്ചിരിക്കുന്നു. പങ്കെടുത്ത എല്ലാവർക്കും നന്ദി.</p>\
+  <footer>\
+    <p class="brand">IMDAD</p>\
+    <p class="foot">Inspiring Movement for Development, Achievement and Da\'wah<br>(Under SIASA)</p>\
+  </footer>\
+</section>');
+    app.appendChild(c);
+  }
+
   /* ---------- start ---------- */
   function renderStart(){
+    if(isClosed()){ renderClosed(); return; }
     state = {name:"", uid:"", i:0, answers:[], locked:false};
     app.innerHTML = "";
     var c = el('\
@@ -195,6 +220,7 @@
     var f=c.querySelector("#f"), e=c.querySelector("#e");
     f.addEventListener("submit", function(ev){
       ev.preventDefault();
+      if(isClosed()){ renderClosed(); return; }
       var nm=c.querySelector("#nm").value.trim(), uid=c.querySelector("#uid").value.trim();
       if(nm.length<2){ e.textContent="ദയവായി നിങ്ങളുടെ പേര് നൽകുക."; c.querySelector("#nm").focus(); return; }
       if(!/^\d{4,10}$/.test(uid)){ e.textContent="ദയവായി ശരിയായ UID നൽകുക (ഉദാ: 420117)."; c.querySelector("#uid").focus(); return; }
@@ -309,6 +335,8 @@
       fetch(STORE_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify(p), keepalive:true});
     }catch(e){}
   }
+
+  window.__quiz = {cutoff: CUTOFF, isClosed: isClosed, renderClosed: renderClosed};
 
   renderStart();
 })();
